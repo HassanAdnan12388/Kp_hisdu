@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HISDU | Health Information & Service Delivery Unit</title>
+  <style>
+    :root {
+      --green-900:#0b4f35;
+      --green-800:#126542;
+      --green-700:#1d7a50;
+      --green-600:#2d8b60;
+      --green-100:#e8f1ec;
+      --green-50:#f3f8f5;
+      --ink:#17312a;
+      --muted:#68736f;
+      --line:#e4e9e6;
+      --white:#fff;
+    }
+
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink); background:#f7f9f8; }
+    button,input { font:inherit; }
+
+    .app { display:flex; min-height:100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      width:210px; flex:0 0 210px; background:#fff; border-right:1px solid var(--line);
+      display:flex; flex-direction:column; padding:26px 17px 20px; position:sticky; top:0; height:100vh;
+    }
+    .brand { text-align:center; margin-bottom:30px; }
+    .crest {
+      width:66px; height:66px; border:2px solid var(--green-700); border-radius:50%;
+      margin:auto; display:grid; place-items:center; color:var(--green-800); font-size:30px; font-weight:800;
+      position:relative;
+    }
+    .crest:after { content:""; position:absolute; inset:7px; border:1px solid var(--green-700); border-radius:50%; }
+    .brand-name { margin-top:8px; font-size:21px; font-weight:800; color:var(--green-900); }
+
+    .nav { display:flex; flex-direction:column; gap:6px; }
+    .nav a {
+      display:flex; align-items:center; gap:15px; padding:12px 13px; border-radius:10px;
+      text-decoration:none; color:#44504c; font-size:14px; transition:.2s;
+    }
+    .nav a:hover,.nav a.active { background:var(--green-50); color:var(--green-800); }
+    .nav-icon { width:22px; text-align:center; font-size:19px; }
+
+    .profile {
+      margin-top:auto; border:1px solid #dce6e0; border-radius:10px; padding:14px 12px;
+      display:flex; align-items:center; gap:10px; background:#fff;
+    }
+    .avatar { width:38px;height:38px;border-radius:50%;background:var(--green-100);display:grid;place-items:center;color:var(--green-800);font-size:18px; }
+    .profile small { display:block;color:#707a76;font-size:12px; }
+    .profile strong { font-size:13px; }
+    .logout { margin-top:22px; padding:10px 13px; color:#4c5753; font-size:13px; }
+
+    /* Main */
+    main { flex:1; min-width:0; }
+    .hero {
+      min-height:245px; position:relative; overflow:hidden; background:
+        radial-gradient(circle at 70% 40%, rgba(222,237,227,.7), transparent 32%),
+        linear-gradient(135deg,#f7fbf8 0%,#fff 55%,#eef6f0 100%);
+      border-bottom:1px solid #edf1ef; padding:50px 50px 38px;
+    }
+    .hero:after {
+      content:""; position:absolute; right:-3%; bottom:-75px; width:58%; height:175px;
+      background:rgba(184,214,193,.28); clip-path:polygon(0 85%,12% 65%,22% 75%,34% 35%,45% 58%,57% 22%,70% 58%,82% 35%,100% 66%,100% 100%,0 100%);
+    }
+    .hero-content { position:relative; z-index:2; max-width:780px; }
+    .eyebrow { color:var(--green-700); font-size:13px; font-weight:700; letter-spacing:.04em; margin-bottom:9px; }
+    h1 { margin:0; color:var(--green-900); font-size:40px; line-height:1.18; letter-spacing:-.7px; max-width:780px; }
+    .hero p { color:#56615d; font-size:16px; line-height:1.55; margin:13px 0 0; max-width:670px; }
+
+    .content { padding:29px 45px 36px; max-width:1500px; margin:auto; }
+    .section-head { display:flex; justify-content:space-between; align-items:flex-end; gap:25px; margin-bottom:22px; }
+    .section-head h2 { margin:0 0 6px; color:var(--green-900); font-size:25px; }
+    .section-head p { margin:0; color:#68736f; font-size:14px; }
+
+    .search {
+      width:275px; border:1px solid #d7dfda; background:#fff; border-radius:10px;
+      padding:12px 14px; display:flex; gap:9px; align-items:center;
+    }
+    .search input { border:0; outline:0; width:100%; color:#33423c; background:transparent; }
+    .search span { color:#66736d; }
+
+    .grid { display:grid; grid-template-columns:repeat(5,minmax(170px,1fr)); gap:20px; }
+    .card {
+      background:#fff; border:1px solid #e3e9e5; border-radius:12px; min-height:250px;
+      padding:18px 17px 14px; display:flex; flex-direction:column; text-align:center;
+      box-shadow:0 1px 3px rgba(24,55,41,.025); transition:.22s ease;
+    }
+    .card:hover { transform:translateY(-3px); border-color:#c8dacf; box-shadow:0 9px 24px rgba(21,79,51,.08); }
+    .num { align-self:flex-start; width:24px;height:24px;border-radius:50%;background:var(--green-800);color:white;font-size:12px;font-weight:800;display:grid;place-items:center; }
+    .icon {
+      width:62px;height:62px;border-radius:50%;background:var(--green-100);color:var(--green-800);
+      display:grid;place-items:center;margin:0 auto 15px;font-size:28px;
+    }
+    .card h3 { margin:0; font-size:18px; color:#15382c; }
+    .card p { margin:9px 0 14px; color:#59645f; font-size:13px; line-height:1.45; min-height:38px; }
+    .view {
+      border-top:1px solid #edf0ee; margin-top:auto; padding-top:13px; color:var(--green-800);
+      font-size:13px; font-weight:600; text-decoration:none;
+    }
+    .view:hover { color:var(--green-900); }
+
+    .notice {
+      margin-top:22px; border-radius:12px; border:1px solid #e1eae4; background:#f2f7f4;
+      padding:18px 20px; display:flex; align-items:center; gap:15px; color:#42514b;
+    }
+    .notice-icon { width:31px;height:31px;border:2px solid var(--green-700);border-radius:50%;display:grid;place-items:center;color:var(--green-700);font-weight:800;flex:0 0 auto; }
+    .notice strong { color:#1d4e39; }
+    .network { margin-left:auto; color:#72a184; font-size:30px; letter-spacing:9px; opacity:.65; }
+
+    @media (max-width:1100px) {
+      .grid { grid-template-columns:repeat(3,minmax(190px,1fr)); }
+      .sidebar { width:185px; flex-basis:185px; }
+      .content { padding-left:28px; padding-right:28px; }
+    }
+    @media (max-width:760px) {
+      .app { display:block; }
+      .sidebar { position:relative; width:100%; height:auto; border-right:0; border-bottom:1px solid var(--line); padding:14px; }
+      .brand { display:flex; align-items:center; gap:10px; text-align:left; margin:0 0 10px; }
+      .crest { width:44px;height:44px;font-size:20px; margin:0; }
+      .brand-name { margin:0; }
+      .nav { flex-direction:row; overflow:auto; }
+      .nav a { white-space:nowrap; }
+      .profile,.logout { display:none; }
+      .hero { padding:35px 25px; }
+      h1 { font-size:30px; }
+      .content { padding:25px 18px; }
+      .section-head { align-items:stretch; flex-direction:column; }
+      .search { width:100%; }
+      .grid { grid-template-columns:1fr; }
+      .notice { align-items:flex-start; }
+      .network { display:none; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="crest">✦</div>
+      <div class="brand-name">HISDU</div>
+    </div>
+
+    <nav class="nav">
+      <a href="#" class="active"><span class="nav-icon">⌂</span>Home</a>
+      <a href="#systems"><span class="nav-icon">▤</span>Data Systems</a>
+      <a href="#"><span class="nav-icon">▥</span>Reports</a>
+      <a href="#"><span class="nav-icon">⚑</span>Announcements</a>
+      <a href="#"><span class="nav-icon">♧</span>Support</a>
+    </nav>
+
+    <div class="profile">
+      <div class="avatar">●</div>
+      <div><small>Welcome</small><strong>User</strong></div>
+      <span style="margin-left:auto">⌄</span>
+    </div>
+    <div class="logout">⇥ &nbsp; Log out</div>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">HEALTH INFORMATION & SERVICE DELIVERY UNIT</div>
+        <h1>Health Information & Service Delivery Unit (HISDU)</h1>
+        <p>Your integration layer for KP’s health information systems.<br>
+        Seamless access. Stronger insights. Better health outcomes.</p>
+      </div>
+    </section>
+
+    <section class="content" id="systems">
+      <div class="section-head">
+        <div>
+          <h2>Data Systems</h2>
+          <p>Access and manage all integrated health information systems.</p>
+        </div>
+        <label class="search">
+          <span>⌕</span>
+          <input id="search" type="search" placeholder="Search systems..." />
+        </label>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="notice">
+        <div class="notice-icon">i</div>
+        <div><strong>All 10 data systems will be fully integrated into HISDU</strong> to ensure interoperability, data consistency and informed decision-making.</div>
+        <div class="network">◌──◌──◉──◌</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const systems = [
+  ["CMMOP","Medicine ordering and procurement","🛒","https://www.cmmop.healthkp.gov.pk/auth"],
+  ["DHIS-2","Aggregation of facility-reported data","▥"],
+  ["IMU","Independent monitoring and facility audit","☑"],
+  ["EPI/NEIR","Tracking vaccination data","♢"],
+  ["LHWs MIS","Accumulation of MNCH data from workers","♟"],
+  ["TB Dashboard","TB detection rate, coverage and outreach tracking","◉"],
+  ["HRMIS","HR sanctioning, filling and availability tracking","●"],
+  ["CMU AIDs","Monitoring of HIV/AIDS screening, prevalence, and care","♡"],
+  ["EOC Dashboard","Emergency performance management","⬟"],
+  ["Other Systems","Additional health information systems","⊕"]
+];
+
+const grid = document.getElementById("grid");
+const search = document.getElementById("search");
+
+function render(filter="") {
+  grid.innerHTML = "";
+  systems
+    .map((s,i)=>({s,i}))
+    .filter(({s})=>s[0].toLowerCase().includes(filter.toLowerCase()) || s[1].toLowerCase().includes(filter.toLowerCase()))
+    .forEach(({s,i})=>{
+      const card = document.createElement("article");
+      card.className = "card";
+      const link = s[3] || "#";
+      const clickHandler = s[3] ? "" : 'onclick="return false"';
+      card.innerHTML = `
+        <div class="num">${i+1}</div>
+        <div class="icon">${s[2]}</div>
+        <h3>${s[0]}</h3>
+        <p>${s[1]}</p>
+        <a class="view" href="${link}" ${clickHandler} ${s[3] ? 'target="_blank" rel="noopener noreferrer"' : ''}>View System &nbsp; →</a>
+      `;
+      grid.appendChild(card);
+    });
+}
+search.addEventListener("input", e => render(e.target.value));
+render();
+</script>
+</body>
+</html>
